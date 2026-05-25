@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Living-Room Worship · Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   Living-Room Worship · registration — mobile-first
+   ========================================================= */
+:root {
+  --paper:      #f3ead4;
+  --paper-soft: #f8f0d8;
+  --ink:        #1f1608;
+  --ink-soft:   #4a3618;
+  --ink-mute:   #8a7548;
+  --gold:       #c89421;
+  --gold-deep:  #a87923;
+  --line:       rgba(31,22,8,0.18);
+  --line-soft:  rgba(31,22,8,0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Layout — block on mobile, grid on desktop ─────────── */
+.stage {
+  display: block;
+  background: var(--paper);
+  min-height: 100svh;
+}
+@media (min-width: 980px) {
+  .stage {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* ── Poster panel ───────────────────────────────────────── */
+.poster {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 32px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line-soft);
+}
+@media (min-width: 720px) {
+  .poster { padding: 48px 36px 52px; }
+}
+@media (min-width: 980px) {
+  .poster {
+    padding: 56px 64px;
+    min-height: 100svh;
+    border-bottom: none;
+    border-right: 1px solid var(--line-soft);
+    justify-content: space-between;
+  }
+}
+
+/* corner marks — tablet+ only */
+.corner { display: none; }
+@media (min-width: 720px) {
+  .corner {
+    display: block;
+    position: absolute;
+    width: 28px; height: 28px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .corner.tl { top: 22px; left: 22px;  border-right: none; border-bottom: none; }
+  .corner.tr { top: 22px; right: 22px; border-left: none;  border-bottom: none; }
+  .corner.bl { bottom: 22px; left: 22px;  border-right: none; border-top: none; }
+  .corner.br { bottom: 22px; right: 22px; border-left: none;  border-top: none; }
+}
+
+/* presenter */
+.presenter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink-soft);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.presenter .brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.presenter .divider {
+  width: 1px; height: 16px;
+  background: var(--line);
+  align-self: center;
+}
+.presenter small {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+}
+@media (min-width: 720px) {
+  .presenter { font-size: 13px; gap: 14px; }
+  .presenter .brand { font-size: 22px; }
+  .presenter .divider { height: 18px; }
+  .presenter small { font-size: 11px; letter-spacing: 0.32em; }
+}
+
+/* wordmark */
+.wordmark { margin: 28px 0 22px; }
+.wordmark .l1 {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  margin-bottom: 4px;
+}
+.wordmark .l2 {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: clamp(56px, 17vw, 92px);
+  line-height: 0.92;
+  color: var(--gold-deep);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+@media (min-width: 720px) {
+  .wordmark { margin: 44px 0 26px; }
+  .wordmark .l1 { font-size: clamp(36px, 4.4vw, 60px); margin-bottom: 6px; }
+  .wordmark .l2 { font-size: clamp(96px, 11vw, 168px); }
+}
+
+/* verse */
+.verse {
+  margin: 4px 0 28px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+}
+.verse .q {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.verse .ref {
+  margin-top: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+}
+@media (min-width: 720px) {
+  .verse { padding-left: 14px; margin: 8px 0 40px; }
+  .verse .q { font-size: clamp(20px, 1.9vw, 24px); }
+  .verse .ref { font-size: 11px; }
+}
+
+/* pillars */
+.pillars {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.pillars li {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  position: relative;
+  padding-left: 16px;
+}
+.pillars li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 8px; height: 1px;
+  background: var(--gold);
+  transform: translateY(-50%);
+}
+@media (min-width: 720px) {
+  .pillars { gap: 14px 56px; margin-bottom: 32px; grid-template-columns: repeat(2, max-content); }
+  .pillars li { font-size: 14px; letter-spacing: 0.22em; padding-left: 18px; }
+}
+
+/* meta grid — stacked on mobile, side-by-side at 560px+ */
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper-soft);
+}
+.meta-grid .cell {
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.meta-grid .cell + .cell { border-top: 1px solid var(--line); }
+.meta-grid .icon {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  color: var(--gold-deep);
+  margin-top: 2px;
+}
+.meta-grid .label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--ink-mute);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.meta-grid .value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+@media (min-width: 560px) {
+  .meta-grid { grid-template-columns: 1fr 1fr; }
+  .meta-grid .cell + .cell { border-top: none; border-left: 1px solid var(--line); }
+  .meta-grid .cell { padding: 20px 22px; }
+  .meta-grid .value { font-size: 19px; }
+}
+@media (min-width: 980px) {
+  .meta-grid { margin-top: auto; }
+}
+
+/* ── Form panel ─────────────────────────────────────────── */
+.form-side {
+  padding: 36px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--paper-soft);
+}
+@media (min-width: 720px) { .form-side { padding: 56px 36px 64px; } }
+@media (min-width: 980px) { .form-side { padding: 72px 64px; justify-content: center; } }
+
+.form-card {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px; height: 1px;
+  background: var(--gold-deep);
+  flex-shrink: 0;
+}
+@media (min-width: 720px) {
+  .eyebrow { font-size: 11px; letter-spacing: 0.4em; margin-bottom: 18px; }
+  .eyebrow::before { width: 28px; }
+}
+
+h1.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+h1.form-title em { font-style: italic; color: var(--gold-deep); }
+@media (min-width: 720px) {
+  h1.form-title { font-size: clamp(32px, 3.6vw, 44px); margin-bottom: 14px; }
+}
+
+.form-lede {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 28px;
+  max-width: 42ch;
+}
+@media (min-width: 720px) { .form-lede { font-size: 16px; margin-bottom: 40px; } }
+
+/* fields */
+.field { display: block; margin-bottom: 22px; }
+.field label {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.field input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  padding: 10px 2px 12px;
+  outline: none;
+  transition: border-color 0.18s ease;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+.field input::placeholder { color: rgba(74,54,24,0.4); }
+.field input:focus { border-color: var(--gold-deep); }
+.field.invalid input { border-color: #b54a2e; }
+.field-error {
+  font-size: 12px;
+  color: #b54a2e;
+  margin-top: 6px;
+  display: none;
+}
+.field.invalid .field-error { display: block; }
+
+/* contact toggle — full-width on mobile, auto on tablet+ */
+.contact-tabs {
+  display: flex;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  margin-bottom: 18px;
+  width: 100%;
+  padding: 4px;
+}
+.contact-tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  padding: 12px 18px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.18s, color 0.18s;
+}
+.contact-tabs button.active { background: var(--ink); color: var(--paper); }
+@media (min-width: 720px) {
+  .contact-tabs { width: fit-content; padding: 3px; }
+  .contact-tabs button { flex: none; font-size: 11px; padding: 0 20px; min-height: 44px; }
+}
+
+/* submit */
+.submit {
+  margin-top: 16px;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  min-height: 56px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.18s, transform 0.18s;
+}
+@media (hover: hover) {
+  .submit:hover { background: #0e0904; transform: translateY(-1px); }
+}
+.submit:disabled { opacity: 0.55; cursor: progress; transform: none; }
+
+.legal {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+
+.form-foot {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+/* ── Success screen ─────────────────────────────────────── */
+.success {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  background: var(--ink);
+  color: var(--paper);
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.success.on { display: flex; animation: fadein 0.4s ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.success-card {
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  padding: 24px 8px;
+}
+@media (min-width: 600px) { .success-card { padding: 32px 20px; } }
+
+.success-mark {
+  width: 72px; height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  animation: pop 0.5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@media (min-width: 600px) { .success-mark { width: 84px; height: 84px; } }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.success-mark svg { width: 32px; height: 32px; color: var(--ink); }
+@media (min-width: 600px) { .success-mark svg { width: 38px; height: 38px; } }
+
+.success h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 7vw, 44px);
+  margin: 0 0 8px;
+  color: var(--paper);
+  line-height: 1.1;
+}
+.success h2 em { font-style: italic; color: var(--gold); }
+
+.success .verse-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 16px;
+  margin: 10px 0 20px;
+}
+@media (min-width: 600px) { .success .verse-q { font-size: 17px; margin: 12px 0 24px; } }
+
+.success .lede {
+  color: rgba(243,234,212,0.78);
+  line-height: 1.55;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+@media (min-width: 600px) { .success .lede { font-size: 15px; margin-bottom: 36px; } }
+
+.wa-card {
+  margin: 0 auto 18px;
+  background: rgba(243,234,212,0.06);
+  border: 1px solid rgba(243,234,212,0.18);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+@media (min-width: 600px) { .wa-card { padding: 20px; gap: 16px; margin-bottom: 22px; } }
+.wa-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.wa-icon svg { width: 24px; height: 24px; color: #fff; }
+.wa-info { flex: 1; min-width: 0; }
+.wa-info .t {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.wa-info .s {
+  color: var(--paper);
+  font-weight: 500;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 24px;
+  min-height: 56px;
+  background: #25D366;
+  color: #fff;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s, background 0.18s;
+}
+@media (hover: hover) {
+  .btn-wa:hover { transform: translateY(-2px); background: #1FB958; }
+}
+.btn-wa svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.btn-ghost {
+  margin-top: 16px;
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 11px;
+  color: rgba(243,234,212,0.55);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+@media (hover: hover) { .btn-ghost:hover { color: var(--gold); } }
+
+/* ── Admin panel ────────────────────────────────────────── */
+.admin {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  background: rgba(20,14,6,0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  align-items: flex-start;
+  justify-content: center;
+}
+@media (min-width: 600px) { .admin { padding: 32px 24px; } }
+.admin.on { display: flex; }
+
+.admin-sheet {
+  width: 100%;
+  max-width: 980px;
+  background: var(--paper);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.4);
+  overflow: hidden;
+  margin-top: 4px;
+}
+@media (min-width: 600px) { .admin-sheet { margin-top: 0; } }
+
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--gold);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (min-width: 600px) { .admin-head { padding: 22px 28px; gap: 12px; } }
+.admin-head h3 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--paper);
+}
+@media (min-width: 600px) { .admin-head h3 { font-size: 22px; } }
+.admin-head h3 em { font-style: italic; color: var(--gold); }
+
+.admin-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.admin-tools button {
+  background: rgba(243,234,212,0.08);
+  border: 1px solid rgba(243,234,212,0.2);
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 0 10px;
+  min-height: 34px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+@media (min-width: 600px) {
+  .admin-tools button { font-size: 11px; padding: 0 12px; min-height: 36px; }
+}
+@media (hover: hover) { .admin-tools button:hover { background: rgba(243,234,212,0.16); } }
+.admin-tools button.danger {
+  color: #ffb097;
+  border-color: rgba(255,130,100,0.4);
+  background: rgba(255,130,100,0.08);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 600px) {
+  .admin-stats { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
+.admin-stats .stat { background: var(--paper); padding: 12px 14px; }
+@media (min-width: 600px) { .admin-stats .stat { padding: 18px 22px; } }
+.admin-stats .stat .n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+}
+@media (min-width: 600px) { .admin-stats .stat .n { font-size: 36px; } }
+.admin-stats .stat .l {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.admin-search {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 600px) { .admin-search { padding: 14px 22px; } }
+.admin-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 15px;
+  background: transparent;
+  color: var(--ink);
+}
+
+/* table scrolls horizontally on mobile */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.reg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 480px;
+}
+.reg-table th, .reg-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+@media (min-width: 600px) {
+  .reg-table th, .reg-table td { padding: 12px 22px; }
+}
+.reg-table th {
+  background: rgba(168,121,35,0.06);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .reg-table tbody tr:hover { background: rgba(200,148,33,0.06); }
+}
+.reg-table .empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--ink-mute);
+  font-style: italic;
+}
+.row-action {
+  background: transparent;
+  border: none;
+  color: var(--ink-mute);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px 8px;
+  min-height: 36px;
+  border-radius: 3px;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .row-action:hover { color: #b54a2e; background: rgba(181,74,46,0.08); }
+}
+
+.admin-foot {
+  padding: 12px 14px;
+  background: rgba(168,121,35,0.06);
+  color: var(--ink-mute);
+  font-size: 11px;
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 600px) { .admin-foot { padding: 18px 22px; font-size: 12px; } }
+.admin-foot strong { color: var(--ink-soft); }
+.admin-foot code {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  background: rgba(20,12,4,0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--ink-soft);
+}
+
+/* admin gate */
+.gate {
+  width: calc(100% - 24px);
+  max-width: 360px;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.4);
+  align-self: center;
+  margin: auto 0;
+}
+@media (min-width: 600px) { .gate { width: 100%; max-width: 380px; padding: 32px; } }
+.gate h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 24px;
+  margin: 0 0 4px;
+}
+.gate p {
+  color: var(--ink-mute);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+.gate input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px;
+  font: inherit;
+  font-size: 16px;
+  margin-bottom: 12px;
+  outline: none;
+  background: var(--paper-soft);
+  -webkit-appearance: none;
+}
+.gate input:focus { border-color: var(--gold-deep); }
+.gate button {
+  width: 100%;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 0;
+  min-height: 48px;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.gate .hint {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+.gate .err {
+  color: #b54a2e;
+  font-size: 12px;
+  margin: -4px 0 10px;
+  display: none;
+}
+.gate.bad .err { display: block; }
+.gate .gate-cancel {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: var(--ink-mute);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px;
+}
+@media (hover: hover) { .gate .gate-cancel:hover { color: var(--ink); } }
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage">
+  <!-- ── Poster panel ── -->
+  <section class="poster">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <div class="presenter">
+      <span class="brand">Upper&nbsp;Room</span>
+      <span class="divider"></span>
+      <small>Presents</small>
+    </div>
+
+    <div class="wordmark">
+      <span class="l1">Living-Room</span>
+      <span class="l2">Worship</span>
+    </div>
+
+    <div class="verse">
+      <div class="q">&ldquo;Behold the greatness of God.&rdquo;</div>
+      <div class="ref">Psalm 145:3</div>
+    </div>
+
+    <ul class="pillars">
+      <li>Worship</li>
+      <li>Testimonies</li>
+      <li>Prayer</li>
+      <li>Exhortation</li>
+    </ul>
+
+    <div class="meta-grid">
+      <div class="cell">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4M16 3v4"/>
+        </svg>
+        <div>
+          <div class="label">Date</div>
+          <div class="value">July&nbsp;11,&nbsp;2026</div>
+        </div>
+      </div>
+      <div class="cell">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <div>
+          <div class="label">Location</div>
+          <div class="value">Hangzhou<br/>Gulou Church</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Form panel ── -->
+  <section class="form-side">
+    <div class="form-card">
+      <div class="eyebrow">Registration · Free</div>
+      <h1 class="form-title">Save your seat <em>at the table</em>.</h1>
+      <p class="form-lede">Leave your details to receive event updates, song lists, and an invitation to join our WhatsApp channel.</p>
+
+      <form id="reg-form" novalidate>
+        <div class="field" id="f-name">
+          <label for="i-name">Full name</label>
+          <input id="i-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required />
+          <div class="field-error">Please enter your name.</div>
+        </div>
+
+        <div class="contact-tabs" role="tablist" aria-label="Contact method">
+          <button type="button" class="active" data-tab="phone" role="tab" aria-selected="true">Phone</button>
+          <button type="button" data-tab="email" role="tab" aria-selected="false">Email</button>
+        </div>
+
+        <div class="field" id="f-phone">
+          <label for="i-phone">Phone number (WhatsApp preferred)</label>
+          <input id="i-phone" name="phone" type="tel" autocomplete="tel" placeholder="+86 138 0000 0000" inputmode="tel" />
+          <div class="field-error">Please enter a valid phone number.</div>
+        </div>
+
+        <div class="field" id="f-email" style="display:none;">
+          <label for="i-email">Email address</label>
+          <input id="i-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" />
+          <div class="field-error">Please enter a valid email address.</div>
+        </div>
+
+        <button type="submit" class="submit" id="submit-btn">
+          <span>Register</span>
+        </button>
+
+        <p class="legal">
+          By registering, you agree to receive event-related messages. Your details are never shared.
+        </p>
+      </form>
+
+      <div class="form-foot">
+        © 2026 Upper Room · Hangzhou
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── Success screen ── -->
+<div class="success" id="success-screen" role="dialog" aria-modal="true" aria-labelledby="success-title">
+  <div class="success-card">
+    <div class="success-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <h2 id="success-title">Welcome<em>, <span id="success-name">friend</span>.</em></h2>
+    <div class="verse-q">&ldquo;Behold the greatness of God&rdquo; — Psalm 145:3</div>
+    <p class="lede">Your registration is confirmed for <strong>Living-Room Worship</strong>, July&nbsp;11,&nbsp;2026.<br/>Now join our WhatsApp channel so you don't miss anything:</p>
+
+    <div class="wa-card">
+      <div class="wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.5 31.5l7.8-2c2.3 1.3 4.9 1.9 7.7 1.9 8.6 0 15.5-7 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.6 1.2 1.2-4.5-.3-.5C3.6 20.7 2.8 18.4 2.8 16 2.8 8.7 8.7 2.8 16 2.8c3.5 0 6.8 1.4 9.3 3.9s3.9 5.8 3.9 9.3c0 7.3-5.9 13.2-13.2 13.2zm7.6-9.9c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.3-2-.7-.6-1.4-1.5-1.6-1.9-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5-.1-.7-.1-.2-.9-2.2-1.2-3-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.2 0 1.9 1.4 3.7 1.5 3.9.2.2 2.7 4.2 6.6 5.9 2.3 1 3.3 1.1 4.4.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.7-.5z"/></svg>
+      </div>
+      <div class="wa-info">
+        <div class="t">WhatsApp Channel</div>
+        <div class="s">Living-Room Worship · Upper Room</div>
+      </div>
+    </div>
+
+    <a class="btn-wa" href="https://whatsapp.com/channel/0029Vb6wQhtCcW4xdlekeS3S" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.5 31.5l7.8-2c2.3 1.3 4.9 1.9 7.7 1.9 8.6 0 15.5-7 15.5-15.5S24.6.5 16 .5z"/></svg>
+      Join the channel
+    </a>
+
+    <button class="btn-ghost" id="success-close">Close</button>
+  </div>
+</div>
+
+<!-- ── Admin panel — open via /#admin only ── -->
+<div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+
+  <!-- Gate -->
+  <div class="gate" id="admin-gate">
+    <h3>Admin access</h3>
+    <p>Enter the access code to view registrations.</p>
+    <input id="gate-input" type="password" placeholder="Access code" autocomplete="off" />
+    <div class="err">Incorrect code.</div>
+    <button id="gate-submit">Enter</button>
+    <div class="hint">Default code: <code>worship2026</code> — change it in <code>CONFIG.adminCode</code>.</div>
+    <button class="gate-cancel" id="gate-close">Cancel</button>
+  </div>
+
+  <!-- Sheet (hidden until unlocked) -->
+  <div class="admin-sheet" id="admin-sheet" style="display:none;">
+    <div class="admin-head">
+      <h3 id="admin-title">Registrations <em>list</em></h3>
+      <div class="admin-tools">
+        <button id="export-csv">Export CSV</button>
+        <button id="copy-table">Copy</button>
+        <button id="print-list">Print</button>
+        <button id="clear-all" class="danger">Clear all</button>
+        <button id="close-admin">Close</button>
+      </div>
+    </div>
+
+    <div class="admin-stats" id="admin-stats">
+      <div class="stat"><div class="n" id="stat-total">0</div><div class="l">Registered</div></div>
+      <div class="stat"><div class="n" id="stat-phone">0</div><div class="l">By phone</div></div>
+      <div class="stat"><div class="n" id="stat-email">0</div><div class="l">By email</div></div>
+      <div class="stat"><div class="n" id="stat-today">0</div><div class="l">Today</div></div>
+    </div>
+
+    <div class="admin-search">
+      <input id="admin-search-input" type="search" placeholder="Search by name, phone, email…" />
+    </div>
+
+    <div class="table-wrap">
+      <table class="reg-table" id="reg-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Type</th>
+            <th>Registered at</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="reg-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="admin-foot">
+      <strong>Stockage :</strong> <span id="storage-mode">localStorage (cet appareil uniquement)</span>.<br/>
+      Pour centraliser les inscriptions : déployez <code>google-apps-script.js</code> sur
+      <a href="https://script.google.com" target="_blank" rel="noopener" style="color:var(--gold-deep)">script.google.com</a>
+      puis renseignez <code>CONFIG.endpoint</code> et (optionnel) <code>CONFIG.sheetUrl</code> dans le fichier <code>index.html</code>.
+      <span id="sheet-link-wrap" style="display:none"> · <a id="sheet-link" href="#" target="_blank" rel="noopener" style="color:var(--gold-deep)">Ouvrir Google Sheets ↗</a></span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =================================================================
+   CONFIG — adjust to deploy
+   ================================================================= */
+const CONFIG = {
+  adminCode: "worship2026",
+  endpoint:  "https://script.google.com/macros/s/AKfycbyxGk8TXYKU5WhhmrhskbmqdXQzMfNe0MFuo-jyNF_JdX6yjjsWtOvaTxc7oQPqfvBz1g/exec",
+  sheetUrl:  "",   // URL du Google Sheet (ex: https://docs.google.com/spreadsheets/d/...)
+  whatsappUrl: "https://whatsapp.com/channel/0029Vb6wQhtCcW4xdlekeS3S",
+  storeKey: "lrw.registrations.v1"
+};
+
+/* =================================================================
+   Helpers
+   ================================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+function loadAll() {
+  try { return JSON.parse(localStorage.getItem(CONFIG.storeKey) || "[]"); }
+  catch { return []; }
+}
+function saveAll(arr) { localStorage.setItem(CONFIG.storeKey, JSON.stringify(arr)); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+/* =================================================================
+   Contact tabs
+   ================================================================= */
+let contactMode = "phone";
+$$(".contact-tabs button").forEach(b => {
+  b.addEventListener("click", () => {
+    $$(".contact-tabs button").forEach(x => {
+      x.classList.toggle("active", x === b);
+      x.setAttribute("aria-selected", x === b ? "true" : "false");
+    });
+    contactMode = b.dataset.tab;
+    $("#f-phone").style.display = contactMode === "phone" ? "block" : "none";
+    $("#f-email").style.display = contactMode === "email" ? "block" : "none";
+  });
+});
+
+/* =================================================================
+   Form submit
+   ================================================================= */
+$("#reg-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name  = $("#i-name").value.trim();
+  const phone = $("#i-phone").value.trim();
+  const email = $("#i-email").value.trim();
+
+  let valid = true;
+  const setInvalid = (sel, on) => $(sel).classList.toggle("invalid", on);
+
+  setInvalid("#f-name",  false);
+  setInvalid("#f-phone", false);
+  setInvalid("#f-email", false);
+
+  if (!name) { setInvalid("#f-name", true); valid = false; }
+
+  if (contactMode === "phone") {
+    if (phone.replace(/[^\d]/g, "").length < 7) { setInvalid("#f-phone", true); valid = false; }
+  } else {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setInvalid("#f-email", true); valid = false; }
+  }
+
+  if (!valid) return;
+
+  const entry = {
+    id: "r_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+    name,
+    contactType: contactMode,
+    phone: contactMode === "phone" ? phone : "",
+    email: contactMode === "email" ? email : "",
+    createdAt: new Date().toISOString(),
+    event: "Living-Room Worship · 2026-07-11"
+  };
+
+  const btn = $("#submit-btn");
+  btn.disabled = true;
+  btn.querySelector("span").textContent = "Registering…";
+
+  const all = loadAll();
+  all.push(entry);
+  saveAll(all);
+
+  if (CONFIG.endpoint) {
+    try {
+      // mode no-cors + text/plain évite le preflight CORS avec Google Apps Script
+      await fetch(CONFIG.endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(entry)
+      });
+    } catch (err) {
+      console.warn("Remote submission failed, kept local copy:", err);
+    }
+  }
+
+  btn.disabled = false;
+  btn.querySelector("span").textContent = "Register";
+
+  $("#success-name").textContent = name.split(" ")[0] || "friend";
+  $("#success-screen").classList.add("on");
+  $("#reg-form").reset();
+});
+
+/* =================================================================
+   Success screen
+   ================================================================= */
+$("#success-close").addEventListener("click", () => {
+  $("#success-screen").classList.remove("on");
+});
+
+/* =================================================================
+   Admin — accessible ONLY via #admin in URL
+   ================================================================= */
+const adminEl = $("#admin");
+const gateEl  = $("#admin-gate");
+const sheetEl = $("#admin-sheet");
+
+function openAdmin() {
+  adminEl.classList.add("on");
+  if (sessionStorage.getItem("lrw.admin") === "1") {
+    unlockAdmin();
+  } else {
+    gateEl.style.display = "block";
+    sheetEl.style.display = "none";
+    setTimeout(() => $("#gate-input").focus(), 60);
+  }
+}
+function closeAdmin() {
+  adminEl.classList.remove("on");
+  if (location.hash === "#admin") history.replaceState(null, "", location.pathname + location.search);
+}
+function unlockAdmin() {
+  gateEl.style.display = "none";
+  sheetEl.style.display = "block";
+  sessionStorage.setItem("lrw.admin", "1");
+  renderRegs();
+  syncFromRemote();
+}
+
+async function syncFromRemote() {
+  if (!CONFIG.endpoint) return;
+  try {
+    const sep = CONFIG.endpoint.includes("?") ? "&" : "?";
+    const url = CONFIG.endpoint + sep + "code=" + encodeURIComponent(CONFIG.adminCode);
+    const res = await fetch(url, { mode: "cors" });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json.status !== "ok" || !Array.isArray(json.registrations)) return;
+    const local    = loadAll();
+    const localIds = new Set(local.map(r => r.id));
+    const newOnes  = json.registrations.filter(r => r.id && !localIds.has(r.id));
+    if (newOnes.length > 0) {
+      saveAll([...local, ...newOnes]);
+      renderRegs();
+    }
+    $("#storage-mode").textContent =
+      "Google Sheets (synchronisé) · " + json.registrations.length + " inscription(s) au total";
+  } catch (e) {
+    console.warn("Sync remote échoué, affichage local:", e);
+  }
+}
+
+$("#close-admin").addEventListener("click", closeAdmin);
+$("#gate-close").addEventListener("click", closeAdmin);
+$("#gate-submit").addEventListener("click", tryUnlock);
+$("#gate-input").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+
+function tryUnlock() {
+  if ($("#gate-input").value.trim() === CONFIG.adminCode) {
+    gateEl.classList.remove("bad");
+    unlockAdmin();
+  } else {
+    gateEl.classList.add("bad");
+    $("#gate-input").select();
+  }
+}
+
+function checkAdminRoute() {
+  if (location.hash === "#admin" || location.search.includes("admin=1")) openAdmin();
+}
+checkAdminRoute();
+window.addEventListener("hashchange", checkAdminRoute);
+
+window.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (adminEl.classList.contains("on")) closeAdmin();
+  if ($("#success-screen").classList.contains("on")) $("#success-screen").classList.remove("on");
+});
+
+/* =================================================================
+   Admin: render
+   ================================================================= */
+function fmtDate(iso) {
+  return new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+}
+function isToday(iso) {
+  return new Date(iso).toDateString() === new Date().toDateString();
+}
+
+let searchQ = "";
+$("#admin-search-input").addEventListener("input", e => {
+  searchQ = e.target.value.toLowerCase().trim();
+  renderRegs();
+});
+
+function renderRegs() {
+  const all = loadAll().slice().reverse();
+  $("#stat-total").textContent = all.length;
+  $("#stat-phone").textContent = all.filter(r => r.contactType === "phone").length;
+  $("#stat-email").textContent = all.filter(r => r.contactType === "email").length;
+  $("#stat-today").textContent = all.filter(r => isToday(r.createdAt)).length;
+  $("#storage-mode").textContent = CONFIG.endpoint
+    ? "localStorage + Google Sheets (synchronisation activée)"
+    : "localStorage (cet appareil uniquement)";
+  if (CONFIG.sheetUrl) {
+    $("#sheet-link-wrap").style.display = "inline";
+    $("#sheet-link").href = CONFIG.sheetUrl;
+  }
+
+  const filtered = searchQ
+    ? all.filter(r =>
+        (r.name||"").toLowerCase().includes(searchQ) ||
+        (r.phone||"").toLowerCase().includes(searchQ) ||
+        (r.email||"").toLowerCase().includes(searchQ))
+    : all;
+
+  const tbody = $("#reg-tbody");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td class="empty" colspan="6">${all.length ? "No registrations match your search." : "No registrations yet. New entries will appear here."}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td style="color:var(--ink-mute)">${i + 1}</td>
+      <td style="font-weight:500">${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.phone || r.email || "")}</td>
+      <td style="font-size:11px;letter-spacing:0.18em;color:var(--ink-mute);text-transform:uppercase;font-weight:600">${r.contactType}</td>
+      <td style="color:var(--ink-mute);font-size:13px;white-space:nowrap">${fmtDate(r.createdAt)}</td>
+      <td style="text-align:right"><button class="row-action" data-del="${r.id}" title="Delete">×</button></td>
+    </tr>
+  `).join("");
+
+  $$('[data-del]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!confirm("Delete this registration?")) return;
+      saveAll(loadAll().filter(r => r.id !== btn.dataset.del));
+      renderRegs();
+    });
+  });
+}
+
+/* =================================================================
+   Admin: export / copy / print / clear
+   ================================================================= */
+$("#export-csv").addEventListener("click", () => {
+  const all = loadAll();
+  if (!all.length) { alert("No registrations to export."); return; }
+  const header = ["#","Name","Type","Phone","Email","Registered at","Event"];
+  const rows = all.map((r,i) => [i+1, r.name, r.contactType, r.phone, r.email, fmtDate(r.createdAt), r.event]);
+  const csv = [header, ...rows].map(row =>
+    row.map(cell => {
+      const s = String(cell ?? "");
+      return /[",\n;]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+    }).join(",")
+  ).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `living-room-worship-registrations-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$("#copy-table").addEventListener("click", async () => {
+  const all = loadAll();
+  if (!all.length) { alert("No registrations to copy."); return; }
+  const text = all.map((r,i) =>
+    `${i+1}\t${r.name}\t${r.contactType === "phone" ? r.phone : r.email}\t${fmtDate(r.createdAt)}`
+  ).join("\n");
+  try {
+    await navigator.clipboard.writeText(`Name\tContact\tRegistered at\n${text}`);
+    const b = $("#copy-table");
+    const orig = b.textContent;
+    b.textContent = "Copied ✓";
+    setTimeout(() => b.textContent = orig, 1500);
+  } catch { alert("Could not copy to clipboard."); }
+});
+
+$("#print-list").addEventListener("click", () => {
+  const all = loadAll();
+  if (!all.length) { alert("No registrations to print."); return; }
+  const w = window.open("", "_blank");
+  const rows = all.map((r,i) =>
+    `<tr><td>${i+1}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.phone || r.email)}</td><td>${fmtDate(r.createdAt)}</td></tr>`
+  ).join("");
+  w.document.write(`<!doctype html><html><head><title>Living-Room Worship · Registrations</title>
+    <style>
+      body{font-family:system-ui,sans-serif;padding:32px;color:#1f1608}
+      h1{font-family:Georgia,serif;font-weight:500}
+      table{width:100%;border-collapse:collapse;margin-top:16px}
+      th,td{padding:8px 10px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
+      th{background:#f5eddc;text-transform:uppercase;font-size:11px;letter-spacing:.18em}
+    </style></head><body>
+    <h1>Living-Room Worship — Registrations</h1>
+    <p>${all.length} registered · exported on ${new Date().toLocaleString("en-US")}</p>
+    <table><thead><tr><th>#</th><th>Name</th><th>Contact</th><th>Registered at</th></tr></thead>
+    <tbody>${rows}</tbody></table></body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 300);
+});
+
+$("#clear-all").addEventListener("click", () => {
+  if (!confirm("Delete all registrations? This cannot be undone.")) return;
+  if (!confirm("Are you absolutely sure? All data will be lost.")) return;
+  saveAll([]);
+  renderRegs();
+});
+</script>
+</body>
+</html>
