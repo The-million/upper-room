@@ -963,7 +963,7 @@ h1.form-title em { font-style: italic; color: var(--gold-deep); }
       </svg>
     </div>
     <h2 id="success-title">Welcome<em>, <span id="success-name">friend</span>.</em></h2>
-    <div class="verse-q">&ldquo;Behold the greatness of God&rdquo; — Psalm 145:3</div>
+    <div class="verse-q">&ldquo;Behold the greatness of God&rdquo; — Psalm 145:4-6</div>
     <p class="lede">Your registration is confirmed for <strong>Living-Room Worship</strong>, July&nbsp;11,&nbsp;2026.<br/>Now join our WhatsApp channel so you don't miss anything:</p>
 
     <div class="wa-card">
@@ -995,7 +995,6 @@ h1.form-title em { font-style: italic; color: var(--gold-deep); }
     <input id="gate-input" type="password" placeholder="Access code" autocomplete="off" />
     <div class="err">Incorrect code.</div>
     <button id="gate-submit">Enter</button>
-    <div class="hint">Default code: <code>worship2026</code> — change it in <code>CONFIG.adminCode</code>.</div>
     <button class="gate-cancel" id="gate-close">Cancel</button>
   </div>
 
@@ -1041,10 +1040,7 @@ h1.form-title em { font-style: italic; color: var(--gold-deep); }
 
     <div class="admin-foot">
       <strong>Stockage :</strong> <span id="storage-mode">localStorage (cet appareil uniquement)</span>.<br/>
-      Pour centraliser les inscriptions : déployez <code>google-apps-script.js</code> sur
-      <a href="https://script.google.com" target="_blank" rel="noopener" style="color:var(--gold-deep)">script.google.com</a>
-      puis renseignez <code>CONFIG.endpoint</code> et (optionnel) <code>CONFIG.sheetUrl</code> dans le fichier <code>index.html</code>.
-      <span id="sheet-link-wrap" style="display:none"> · <a id="sheet-link" href="#" target="_blank" rel="noopener" style="color:var(--gold-deep)">Ouvrir Google Sheets ↗</a></span>
+      Les inscriptions sont centralisées sur <strong>Supabase</strong> via <code>CONFIG.supabaseUrl</code> et <code>CONFIG.supabaseKey</code> dans <code>index.html</code>.
     </div>
   </div>
 </div>
@@ -1054,11 +1050,11 @@ h1.form-title em { font-style: italic; color: var(--gold-deep); }
    CONFIG — adjust to deploy
    ================================================================= */
 const CONFIG = {
-  adminCode: "worship2026",
-  endpoint:  "https://script.google.com/macros/s/AKfycbyxGk8TXYKU5WhhmrhskbmqdXQzMfNe0MFuo-jyNF_JdX6yjjsWtOvaTxc7oQPqfvBz1g/exec",
-  sheetUrl:  "",   // URL du Google Sheet (ex: https://docs.google.com/spreadsheets/d/...)
+  adminCode:   "worship2026",
+  supabaseUrl: "https://evulsqslyemjervlmydl.supabase.co",
+  supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV2dWxzcXNseWVtamVydmxteWRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3Mjc2MTYsImV4cCI6MjA5NTMwMzYxNn0.2lu2LsNhGNORPiJya9AO6olhkQ6b2FeSQHU1Y3P1kw4",
   whatsappUrl: "https://whatsapp.com/channel/0029Vb6wQhtCcW4xdlekeS3S",
-  storeKey: "lrw.registrations.v1"
+  storeKey:    "lrw.registrations.v1"
 };
 
 /* =================================================================
@@ -1072,6 +1068,15 @@ function loadAll() {
   catch { return []; }
 }
 function saveAll(arr) { localStorage.setItem(CONFIG.storeKey, JSON.stringify(arr)); }
+function loadDeleted() {
+  try { return new Set(JSON.parse(localStorage.getItem(CONFIG.storeKey + ".deleted") || "[]")); }
+  catch { return new Set(); }
+}
+function addDeleted(id) {
+  const s = loadDeleted();
+  s.add(id);
+  localStorage.setItem(CONFIG.storeKey + ".deleted", JSON.stringify([...s]));
+}
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 }
@@ -1137,15 +1142,27 @@ $("#reg-form").addEventListener("submit", async (e) => {
   all.push(entry);
   saveAll(all);
 
-  if (CONFIG.endpoint) {
+  if (CONFIG.supabaseUrl) {
     try {
-      // mode no-cors + text/plain évite le preflight CORS avec Google Apps Script
-      await fetch(CONFIG.endpoint, {
+      const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/registrations`, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify(entry)
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": CONFIG.supabaseKey,
+          "Authorization": `Bearer ${CONFIG.supabaseKey}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          id:           entry.id,
+          name:         entry.name,
+          contact_type: entry.contactType,
+          phone:        entry.phone || null,
+          email:        entry.email || null,
+          created_at:   entry.createdAt,
+          event:        entry.event
+        })
       });
+      if (!res.ok) console.warn("Supabase insert failed:", res.status, await res.text());
     } catch (err) {
       console.warn("Remote submission failed, kept local copy:", err);
     }
@@ -1196,23 +1213,38 @@ function unlockAdmin() {
 }
 
 async function syncFromRemote() {
-  if (!CONFIG.endpoint) return;
+  if (!CONFIG.supabaseUrl) return;
   try {
-    const sep = CONFIG.endpoint.includes("?") ? "&" : "?";
-    const url = CONFIG.endpoint + sep + "code=" + encodeURIComponent(CONFIG.adminCode);
-    const res = await fetch(url, { mode: "cors" });
-    if (!res.ok) return;
-    const json = await res.json();
-    if (json.status !== "ok" || !Array.isArray(json.registrations)) return;
+    const res = await fetch(
+      `${CONFIG.supabaseUrl}/rest/v1/registrations?select=id,name,contact_type,phone,email,created_at,event&order=created_at.asc`,
+      {
+        headers: {
+          "apikey": CONFIG.supabaseKey,
+          "Authorization": `Bearer ${CONFIG.supabaseKey}`
+        }
+      }
+    );
+    if (!res.ok) { console.warn("Supabase sync failed:", res.status); return; }
+    const rows = await res.json();
+    const remote = rows.map(r => ({
+      id:          r.id,
+      name:        r.name,
+      contactType: r.contact_type,
+      phone:       r.phone || "",
+      email:       r.email || "",
+      createdAt:   r.created_at,
+      event:       r.event || ""
+    }));
     const local    = loadAll();
     const localIds = new Set(local.map(r => r.id));
-    const newOnes  = json.registrations.filter(r => r.id && !localIds.has(r.id));
+    const deleted  = loadDeleted();
+    const newOnes  = remote.filter(r => r.id && !localIds.has(r.id) && !deleted.has(r.id));
     if (newOnes.length > 0) {
       saveAll([...local, ...newOnes]);
       renderRegs();
     }
     $("#storage-mode").textContent =
-      "Google Sheets (synchronisé) · " + json.registrations.length + " inscription(s) au total";
+      "Supabase (synchronisé) · " + remote.length + " inscription(s) au total";
   } catch (e) {
     console.warn("Sync remote échoué, affichage local:", e);
   }
@@ -1262,18 +1294,15 @@ $("#admin-search-input").addEventListener("input", e => {
 });
 
 function renderRegs() {
-  const all = loadAll().slice().reverse();
+  const deleted = loadDeleted();
+  const all = loadAll().filter(r => !deleted.has(r.id)).slice().reverse();
   $("#stat-total").textContent = all.length;
   $("#stat-phone").textContent = all.filter(r => r.contactType === "phone").length;
   $("#stat-email").textContent = all.filter(r => r.contactType === "email").length;
   $("#stat-today").textContent = all.filter(r => isToday(r.createdAt)).length;
-  $("#storage-mode").textContent = CONFIG.endpoint
-    ? "localStorage + Google Sheets (synchronisation activée)"
+  $("#storage-mode").textContent = CONFIG.supabaseUrl
+    ? "localStorage + Supabase (synchronisation activée)"
     : "localStorage (cet appareil uniquement)";
-  if (CONFIG.sheetUrl) {
-    $("#sheet-link-wrap").style.display = "inline";
-    $("#sheet-link").href = CONFIG.sheetUrl;
-  }
 
   const filtered = searchQ
     ? all.filter(r =>
@@ -1299,10 +1328,25 @@ function renderRegs() {
   `).join("");
 
   $$('[data-del]').forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       if (!confirm("Delete this registration?")) return;
-      saveAll(loadAll().filter(r => r.id !== btn.dataset.del));
+      const id = btn.dataset.del;
+      addDeleted(id);
+      saveAll(loadAll().filter(r => r.id !== id));
       renderRegs();
+      if (CONFIG.supabaseUrl) {
+        try {
+          await fetch(`${CONFIG.supabaseUrl}/rest/v1/registrations?id=eq.${encodeURIComponent(id)}`, {
+            method: "DELETE",
+            headers: {
+              "apikey": CONFIG.supabaseKey,
+              "Authorization": `Bearer ${CONFIG.supabaseKey}`
+            }
+          });
+        } catch (e) {
+          console.warn("Supabase delete failed:", e);
+        }
+      }
     });
   });
 }
@@ -1370,6 +1414,7 @@ $("#clear-all").addEventListener("click", () => {
   if (!confirm("Delete all registrations? This cannot be undone.")) return;
   if (!confirm("Are you absolutely sure? All data will be lost.")) return;
   saveAll([]);
+  localStorage.removeItem(CONFIG.storeKey + ".deleted");
   renderRegs();
 });
 </script>
